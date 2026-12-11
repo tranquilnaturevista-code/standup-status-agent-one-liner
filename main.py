@@ -56,11 +56,19 @@ LINE = (
     'Blocked: 46 agree; the 47th replied "per my last email."'
 )
 
+MIN_CHARACTERS = 1
 MAX_CHARACTERS = 160
 
 
 def validate(line: str) -> None:
-    """Fail loudly if the line would not pass the entry gate."""
+    """Fail loudly if the line would not pass the entry gate.
+
+    Revision after the first local test run: the gate is stated as a
+    1-160 character window, so both bounds are now checked explicitly
+    instead of relying on the whitespace test to imply the lower one.
+    """
+    if len(line) < MIN_CHARACTERS:
+        raise ValueError("entry must contain at least one character")
     if not line.strip():
         raise ValueError("entry must not be empty or only whitespace")
     if "\n" in line or "\r" in line:
